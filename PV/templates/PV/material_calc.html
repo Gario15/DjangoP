@@ -1,0 +1,46 @@
+{% extends 'PV/base.html' %}
+
+{% block title %}Расчёт потребности в материале{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm" style="max-width: 650px; margin: 0 auto;">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-calculator"></i> Расчёт потребности в материале
+    </div>
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="col-12">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<div class="text-danger small">{{ field.errors.0 }}</div>{% endif %}
+                </div>
+            {% endfor %}
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-success"><i class="bi bi-calculator"></i> Рассчитать</button>
+                <a href="{% url 'PV:home' %}" class="btn btn-outline-secondary">🏠 На главную</a>
+            </div>
+        </form>
+
+        {% if error %}
+            <div class="alert alert-danger mt-3">
+                <i class="bi bi-x-circle"></i> {{ error }}
+            </div>
+        {% endif %}
+
+        {% if result %}
+            <div class="alert alert-success mt-3">
+                <i class="bi bi-check-circle"></i>
+                <strong>Для производства требуется {{ result.amount }} единиц материала (с учетом {{ result.brak }}% брака)</strong>
+                <hr>
+                <small>
+                    Тип продукции: {{ result.tip }}<br>
+                    Материал: {{ result.material }}<br>
+                    Количество продукции: {{ result.quantity }}
+                </small>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

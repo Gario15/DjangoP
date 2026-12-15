@@ -1,0 +1,83 @@
+{% extends 'PV/base.html' %}
+{% load app_tags %}
+
+{% block title %}Главное окно — ИС «Электрика»{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body d-flex align-items-center">
+                <i class="bi bi-plug-fill display-4 text-primary me-3"></i>
+                <div>
+                    <h4 class="mb-1">Добро пожаловать, {{ user_fio }}!</h4>
+                    <p class="text-muted mb-0">Выберите раздел в меню для начала работы.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+            <div class="col">
+                <div class="card border-primary shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-file-earmark-text display-5 text-primary"></i>
+                        <h3 class="mt-2">{{ aktivnye_zayavki }}</h3>
+                        <p class="text-muted mb-0">Активных заявок</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card border-danger shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-exclamation-triangle display-5 text-danger"></i>
+                        <h3 class="mt-2">{{ materialy_nizhe_normy }}</h3>
+                        <p class="text-muted mb-0">Материалов ниже нормы</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card border-success shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people display-5 text-success"></i>
+                        <h3 class="mt-2">{{ sotrudnikov_v_cehu }}</h3>
+                        <p class="text-muted mb-0">Сотрудников в цеху</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card border-secondary shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-handshake display-5 text-secondary"></i>
+                        <h3 class="mt-2">{{ partnerov_v_baze }}</h3>
+                        <p class="text-muted mb-0">Партнёров в базе</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        {% sidebar_menu %}
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <i class="bi bi-info-circle"></i> Всего записей в БД
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between">
+                    Партнёров: <strong>{% total_objects 'Partner' %}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    Продукции: <strong>{% total_objects 'Produkciya' %}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    Материалов: <strong>{% total_objects 'Material' %}</strong>
+                </li>
+                <li class="list-group-item d-flex justify-content-between">
+                    Заявок: <strong>{% total_objects 'Zayavka' %}</strong>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

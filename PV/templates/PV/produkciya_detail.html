@@ -1,0 +1,76 @@
+{% extends 'PV/base.html' %}
+{% load app_tags %}
+
+{% block title %}Продукция — {{ produkciya.naimenovanie }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-box-seam"></i> Карточка продукции: {{ produkciya.naimenovanie }}
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5">Артикул</dt><dd class="col-sm-7">{{ produkciya.artikul }}</dd>
+                    <dt class="col-sm-5">Тип</dt><dd class="col-sm-7">{{ produkciya.kod_tipa_produkcii.naimenovanie_tipa }}</dd>
+                    <dt class="col-sm-5">Цех</dt><dd class="col-sm-7">{{ produkciya.kod_ceha.naimenovanie_ceha }}</dd>
+                    <dt class="col-sm-5">Мин. цена</dt><dd class="col-sm-7">{{ produkciya.min_cena_dlya_partnera|format_currency }}</dd>
+                    <dt class="col-sm-5">Себестоимость</dt><dd class="col-sm-7">{{ produkciya.sebestoimost|format_currency }}</dd>
+                    <dt class="col-sm-5">Время изготовления</dt><dd class="col-sm-7">{{ produkciya.vremya_izgotovleniya_dn }} дн.</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5">Упаковка (Д×Ш×В)</dt>
+                    <dd class="col-sm-7">{{ produkciya.dlina_upakovki|floatformat:0 }}×{{ produkciya.shirina_upakovki|floatformat:0 }}×{{ produkciya.vysota_upakovki|floatformat:0 }}</dd>
+                    <dt class="col-sm-5">Вес без упаковки</dt><dd class="col-sm-7">{{ produkciya.ves_bez_upakovki }} кг</dd>
+                    <dt class="col-sm-5">Вес с упаковкой</dt><dd class="col-sm-7">{{ produkciya.ves_s_upakovkoy }} кг</dd>
+                    <dt class="col-sm-5">Стандарт</dt><dd class="col-sm-7">{{ produkciya.nomer_standarta|default:"—" }}</dd>
+                    <dt class="col-sm-5">Кол-во персонала</dt><dd class="col-sm-7">{{ produkciya.kol_vo_personala }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        <h5 class="mt-4"><i class="bi bi-list-check"></i> Спецификация материалов</h5>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Материал</th><th>Кол-во на единицу</th></tr></thead>
+            <tbody>
+                {% for s in produkciya.specifikaciya_set.all %}
+                <tr>
+                    <td>{{ s.kod_materiala.naimenovanie }}</td>
+                    <td>{{ s.kolichestvo_na_edinicu }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2" class="text-muted">Спецификация не заполнена.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h5 class="mt-4"><i class="bi bi-clock-history"></i> История цен</h5>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Дата</th><th>Старая цена</th><th>Новая цена</th></tr></thead>
+            <tbody>
+                {% for c in produkciya.istoriyacen_set.all %}
+                <tr>
+                    <td>{{ c.data_izmeneniya|date:"d.m.Y" }}</td>
+                    <td>{{ c.staraya_cena|format_currency }}</td>
+                    <td>{{ c.novaya_cena|format_currency }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-muted">История цен пуста.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'PV:produkciya_list' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> К списку
+        </a>
+        {% if is_admin %}
+            <a href="{% url 'PV:produkciya_edit' produkciya.pk %}" class="btn btn-outline-primary">
+                <i class="bi bi-pencil"></i> Изменить
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

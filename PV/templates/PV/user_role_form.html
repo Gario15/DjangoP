@@ -1,0 +1,25 @@
+{% extends 'PV/base.html' %}
+
+{% block title %}Изменение роли — {{ user_obj.username }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm" style="max-width: 500px; margin: 0 auto;">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-person-gear"></i> Изменение роли: {{ user_obj.username }}
+    </div>
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<div class="text-danger small">{{ field.errors.0 }}</div>{% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-success"><i class="bi bi-check-lg"></i> Сохранить</button>
+            <a href="{% url 'PV:user_list' %}" class="btn btn-outline-secondary">К списку</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

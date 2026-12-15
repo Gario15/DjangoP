@@ -1,0 +1,65 @@
+{% extends 'PV/base.html' %}
+{% load app_tags %}   
+{% block title %}Заявка №{{ zayavka.kod_zayavki }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-file-earmark-text"></i> Заявка №{{ zayavka.kod_zayavki }}
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Дата</dt><dd class="col-sm-9">{{ zayavka.data_zayavki|date:"d.m.Y" }}</dd>
+            <dt class="col-sm-3">Партнёр</dt><dd class="col-sm-9">{{ zayavka.kod_partnera.naimenovanie }}</dd>
+            <dt class="col-sm-3">Менеджер</dt><dd class="col-sm-9">{{ zayavka.kod_sotrudnika.fio }}</dd>
+            <dt class="col-sm-3">Статус</dt><dd class="col-sm-9">{{ zayavka.kod_statusa.naimenovanie_statusa }}</dd>
+            <dt class="col-sm-3">Сумма</dt><dd class="col-sm-9">{{ zayavka.itogovaya_summa|format_currency }}</dd>
+            <dt class="col-sm-3">Срок предоплаты</dt><dd class="col-sm-9">{{ zayavka.srok_predoplaty|date:"d.m.Y"|default:"—" }}</dd>
+            <dt class="col-sm-3">Способ доставки</dt><dd class="col-sm-9">{{ zayavka.sposob_dostavki|default:"—" }}</dd>
+            <dt class="col-sm-3">Комментарий</dt><dd class="col-sm-9">{{ zayavka.kommentariy|default:"—" }}</dd>
+        </dl>
+
+        <h5 class="mt-4"><i class="bi bi-list-ul"></i> Позиции заявки</h5>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Продукция</th><th>Кол-во</th><th>Цена</th><th>Плановая дата</th></tr></thead>
+            <tbody>
+                {% for p in zayavka.poziciyazayavki_set.all %}
+                <tr>
+                    <td>{{ p.kod_produkcii.naimenovanie }}</td>
+                    <td>{{ p.kolichestvo }}</td>
+                    <td>{{ p.cena_za_edinicu|format_currency }}</td>
+                    <td>{{ p.planovaya_data_izgotovleniya|date:"d.m.Y"|default:"—" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="text-muted">Позиций нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h5 class="mt-4"><i class="bi bi-cash"></i> Оплаты</h5>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Тип</th><th>Сумма</th><th>Дата</th></tr></thead>
+            <tbody>
+                {% for o in zayavka.oplata_set.all %}
+                <tr>
+                    <td>{{ o.tip_oplaty }}</td>
+                    <td>{{ o.summa|format_currency }}</td>
+                    <td>{{ o.data_oplaty|date:"d.m.Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-muted">Оплат нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'PV:zayavka_list' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> К списку
+        </a>
+        {% if is_admin %}
+            <a href="{% url 'PV:zayavka_edit' zayavka.pk %}" class="btn btn-outline-primary">
+                <i class="bi bi-pencil"></i> Изменить
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

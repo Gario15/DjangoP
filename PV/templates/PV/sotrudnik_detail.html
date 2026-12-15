@@ -1,0 +1,75 @@
+{% extends 'PV/base.html' %}
+
+{% block title %}Сотрудник — {{ sotrudnik.fio }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-person-badge"></i> Карточка сотрудника: {{ sotrudnik.fio }}
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5">ФИО</dt><dd class="col-sm-7">{{ sotrudnik.fio }}</dd>
+                    <dt class="col-sm-5">Должность</dt><dd class="col-sm-7">{{ sotrudnik.kod_dolzhnosti.naimenovanie_dolzhnosti }}</dd>
+                    <dt class="col-sm-5">Отдел</dt><dd class="col-sm-7">{{ sotrudnik.kod_otdela.naimenovanie_otdela }}</dd>
+                    <dt class="col-sm-5">Дата рождения</dt><dd class="col-sm-7">{{ sotrudnik.data_rozhdeniya|date:"d.m.Y" }}</dd>
+                    <dt class="col-sm-5">Телефон</dt><dd class="col-sm-7">{{ sotrudnik.telefon }}</dd>
+                    <dt class="col-sm-5">Email</dt><dd class="col-sm-7">{{ sotrudnik.email }}</dd>
+                </dl>
+            </div>
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5">Паспорт</dt><dd class="col-sm-7">{{ sotrudnik.seriya_pasporta }} {{ sotrudnik.nomer_pasporta }}</dd>
+                    <dt class="col-sm-5">Банк. счёт</dt><dd class="col-sm-7">{{ sotrudnik.bankovskiy_schet }}</dd>
+                    <dt class="col-sm-5">Семейное положение</dt><dd class="col-sm-7">{{ sotrudnik.semeynoe_polozhenie|default:"—" }}</dd>
+                    <dt class="col-sm-5">Состояние здоровья</dt><dd class="col-sm-7">{{ sotrudnik.sostoyanie_zdorovya|default:"—" }}</dd>
+                    <dt class="col-sm-5">Дата приёма</dt><dd class="col-sm-7">{{ sotrudnik.data_priema|date:"d.m.Y" }}</dd>
+                    <dt class="col-sm-5">Статус</dt><dd class="col-sm-7">{{ sotrudnik.status }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        <h5 class="mt-4"><i class="bi bi-tools"></i> Допуски к оборудованию</h5>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Оборудование</th><th>Дата допуска</th></tr></thead>
+            <tbody>
+                {% for d in sotrudnik.dopusk_k_oborudovaniyu_set.all %}
+                <tr>
+                    <td>{{ d.kod_oborudovaniya.naimenovanie }}</td>
+                    <td>{{ d.data_dopuska|date:"d.m.Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="2" class="text-muted">Допусков нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h5 class="mt-4"><i class="bi bi-credit-card"></i> Карты доступа</h5>
+        <table class="table table-sm table-striped">
+            <thead><tr><th>Номер карты</th><th>Дата выдачи</th><th>Статус</th></tr></thead>
+            <tbody>
+                {% for c in sotrudnik.karta_dostupa_set.all %}
+                <tr>
+                    <td>{{ c.nomer_karty }}</td>
+                    <td>{{ c.data_vydachi|date:"d.m.Y" }}</td>
+                    <td>{{ c.status }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-muted">Карт доступа нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="{% url 'PV:sotrudnik_list' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> К списку
+        </a>
+        {% if is_admin %}
+            <a href="{% url 'PV:sotrudnik_edit' sotrudnik.pk %}" class="btn btn-outline-primary">
+                <i class="bi bi-pencil"></i> Изменить
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

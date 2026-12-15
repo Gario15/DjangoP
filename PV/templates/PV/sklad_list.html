@@ -1,0 +1,106 @@
+{% extends 'PV/base.html' %}
+{% load app_tags %}
+
+{% block title %}Склад — Остатки материалов{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-boxes"></i> Склад — Остатки материалов</span>
+        <span class="badge bg-danger">Ниже нормы: {{ nizhe_normy }}</span>
+    </div>
+
+    <div class="card-body">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="{% url 'PV:home' %}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-house"></i> На главную
+            </a>
+            {% if is_admin %}
+                <a href="{% url 'PV:sklad_add' %}" class="btn btn-success btn-sm">
+                    <i class="bi bi-plus-lg"></i> Добавить
+                </a>
+            {% endif %}
+            <a href="{% url 'PV:sklad_history' %}" class="btn btn-outline-info btn-sm">
+                <i class="bi bi-clock-history"></i> История
+            </a>
+            <a href="{% url 'PV:sklad_list' %}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-clockwise"></i> Обновить
+            </a>
+
+            <form method="get" class="d-flex ms-auto">
+                <input type="text" name="q" value="{{ query }}" placeholder="🔍 Поиск..."
+                       class="form-control form-control-sm me-1" style="max-width: 220px;">
+                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Наименование</th>
+                        <th>Поставщик</th>
+                        <th>Остаток</th>
+                        <th>Мин. остаток</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in materials %}
+                    <tr>
+                        <td>{{ m.naimenovanie }}</td>
+                        <td>{{ m.kod_postavshika.naimenovanie }}</td>
+                        <td>{{ m.tekushiy_ostatok|floatformat:0 }} {{ m.kod_edinicy.naimenovanie_edinicy }}</td>
+                        <td>{{ m.minimalniy_ostatok|floatformat:0 }}</td>
+                        <td>
+                            {% if m.tekushiy_ostatok < m.minimalniy_ostatok %}
+                                <span class="badge bg-danger">🔴 Ниже нормы</span>
+                            {% else %}
+                                <span class="badge bg-success">🟢 Норма</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if is_admin %}
+                                <a href="{% url 'PV:sklad_edit' m.pk %}" class="btn btn-sm btn-outline-primary" title="Редактировать">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'PV:sklad_delete' m.pk %}" class="btn btn-sm btn-outline-danger" title="Удалить">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="text-center text-muted">Материалов нет.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if is_paginated %}
+        <nav aria-label="Пагинация">
+            <ul class="pagination justify-content-center mt-3">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}">«</a></li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">«</span></li>
+                {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}&q={{ query|urlencode }}">{{ num }}</a></li>
+                    {% endif %}
+                {% endfor %}
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}">»</a></li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">»</span></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

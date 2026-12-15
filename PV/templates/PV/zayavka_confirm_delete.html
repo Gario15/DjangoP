@@ -1,0 +1,17 @@
+{% extends 'PV/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm" style="max-width: 500px; margin: 40px auto;">
+    <div class="card-header bg-danger text-white">
+        <i class="bi bi-trash"></i> Удаление заявки
+    </div>
+    <div class="card-body text-center">
+        <p>Удалить заявку <strong>№{{ object.kod_zayavki }}</strong>?</p>
+        <form method="post" class="d-flex justify-content-center gap-2">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Удалить</button>
+            <a href="{% url 'PV:zayavka_list' %}" class="btn btn-outline-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <i class="bi bi-list-ul"></i> Разделы
+    </div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'PV:partner_list' %}" class="text-decoration-none">Партнёры</a>
+            <span class="badge bg-secondary">{{ counts.partners }}</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'PV:produkciya_list' %}" class="text-decoration-none">Продукция</a>
+            <span class="badge bg-secondary">{{ counts.produkciya }}</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'PV:sklad_list' %}" class="text-decoration-none">Материалы</a>
+            <span class="badge bg-secondary">{{ counts.materials }}</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'PV:sotrudnik_list' %}" class="text-decoration-none">Сотрудники</a>
+            <span class="badge bg-secondary">{{ counts.sotrudniki }}</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'PV:zayavka_list' %}" class="text-decoration-none">Заявки</a>
+            <span class="badge bg-secondary">{{ counts.zayavki }}</span>
+        </li>
+    </ul>
+</div>

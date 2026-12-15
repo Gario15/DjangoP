@@ -1,0 +1,39 @@
+{% extends 'PV/base.html' %}
+{% load app_tags %}
+{% block title %}Партнёр — {{ partner.naimenovanie }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-person-badge"></i> Карточка партнёра: {{ partner.naimenovanie }}
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Наименование</dt><dd class="col-sm-9">{{ partner.naimenovanie }}</dd>
+            <dt class="col-sm-3">ИНН</dt><dd class="col-sm-9">{{ partner.inn }}</dd>
+            <dt class="col-sm-3">Тип</dt><dd class="col-sm-9">{{ partner.kod_tipa_partnera.naimenovanie_tipa }}</dd>
+            <dt class="col-sm-3">Рейтинг</dt><dd class="col-sm-9">{{ partner.reyting }}</dd>
+            <dt class="col-sm-3">Директор</dt><dd class="col-sm-9">{{ partner.fio_direktora }}</dd>
+            <dt class="col-sm-3">Телефон</dt><dd class="col-sm-9">{{ partner.telefon }}</dd>
+            <dt class="col-sm-3">Email</dt><dd class="col-sm-9">{{ partner.email }}</dd>
+            <dt class="col-sm-3">Адрес</dt><dd class="col-sm-9">{{ partner.yuridicheskiy_adres }}</dd>
+            <dt class="col-sm-3">Места продаж</dt><dd class="col-sm-9">{{ partner.mesta_prodazh }}</dd>
+        </dl>
+        <div class="alert alert-info mt-3">
+            <i class="bi bi-percent"></i>
+            <strong>Индивидуальная скидка:</strong> {{ discount_info.discount }} %
+            <br>
+            <small>
+                Общий объём реализованной продукции: {{ discount_info.total_sold }} ед.
+            </small>
+        </div>
+        <a href="{% url 'PV:partner_list' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> К списку
+        </a>
+        {% if is_admin %}
+            <a href="{% url 'PV:partner_edit' partner.pk %}" class="btn btn-outline-primary">
+                <i class="bi bi-pencil"></i> Изменить
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
